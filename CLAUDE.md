@@ -100,6 +100,15 @@ modules/[domain]/
 - Event interfaces in `events/[domain].events.ts`, classes in `events/[action]-[entity].event.ts`
 - Collected during `handle()`, emitted after transaction commits via `IEventEmitter`
 
+### Logging
+
+- Stack: `nestjs-pino` + `pino` + `pino-pretty` — structured JSON logs, never `console.log`
+- Depend on the `ILogger` abstract class (global DI token in `common/logging`), never a concrete logger
+- Always log a structured `fields` object first, then a static message — no string concatenation
+- Event/outcome names come from a `LogEvent` `as const` enum — no magic strings
+- Never log secrets or PII (passwords, tokens, cookies, auth headers); Pino redacts them automatically
+- Full policy: [`docs/logging.md`](docs/logging.md)
+
 ### Types
 
 - All domain types in dedicated `interfaces/` files — no inline declarations
